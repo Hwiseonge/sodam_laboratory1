@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소담 실험실 | </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Top Header & Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <!-- Logo & Subtitle (Click to go Home) -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center shadow-md text-slate-900 font-bold text-xl">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-slate-900">소담 실험실</h1>
+                    <p class="text-xs text-slate-500 font-medium">과학/기술</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="w-full md:w-80 relative">
+                
+            </div>
+        </div>
+
+        <!-- Category Navigation Bar -->
+        <nav class="border-t border-slate-200 bg-white">
+            <div class="max-w-7xl mx-auto px-4 flex justify-between items-center py-3 text-sm font-semibold text-slate-700">
+                <div class="flex space-x-8">
+                    <button onclick="filterCategory('all')" id="cat-all" class="text-indigo-600 font-bold hover:text-indigo-800 transition">전체</button>
+                    <button onclick="filterCategory('science')" id="cat-science" class="hover:text-indigo-600 transition">과학</button>
+                    <button onclick="filterCategory('tech')" id="cat-tech" class="hover:text-indigo-600 transition">기술</button>
+                    <button onclick="filterCategory('etc')" id="cat-etc" class="hover:text-indigo-600 transition">그 외</button>
+                </div>
+                <!-- 소담 실험실 소개 버튼 -->
+                <button onclick="openIntro()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-1.5 rounded-full font-semibold shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info"></i> 소담 실험실 소개
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Dynamic Container (Home View vs Iframe View vs Intro View) -->
+    <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
+        
+        <!-- HOME VIEW (Dashboard Grid) -->
+        <div id="homeView" class="grid grid-cols-1 gap-6">
+            
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectGrid">
+                
+                <!-- Project 1: 외계행성관측 -->
+                <article data-category="science" onclick="openProject('https://hwiseonge.github.io/space_sysyem/', '외계행성 탐사 및 골디락스 존 시뮬레이터')" class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group">
+                    <div class="h-48 bg-slate-900 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-atom text-5xl text-cyan-400 group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-cyan-100 text-cyan-700 px-2.5 py-1 rounded-full font-semibold">과학</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1 group-hover:text-indigo-600">외계행성 탐사 시스템</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mt-2">항성 광도와 궤도 데이터를 기반으로 한 생명체 거주 가능 영역 및 행성 물리량 분석 시뮬레이터</p>
+                    </div>
+                </article>
+
+                <!-- Project 2: 과학뉴스 -->
+                <article data-category="science" onclick="openProject('https://hwiseonge.github.io/sciencenews2/', '클래스 11 과학 뉴스 플랫폼')" class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-newspaper text-5xl text-amber-400 group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-cyan-100 text-cyan-700 px-2.5 py-1 rounded-full font-semibold">과학</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1 group-hover:text-indigo-600">클래스 11 과학 뉴스</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mt-2">물리, 화학, 생명과학, 지구과학 분야의 실시간 최신 과학 이슈 및 뉴스 피드 제공 플랫폼</p>
+                    </div>
+                </article>
+
+                <!-- Project 3: A*알고리즘 다익스트라 -->
+                <article data-category="tech" onclick="openProject('https://hwiseonge.github.io/A-algorithm/', 'A* 및 다익스트라 경로 탐색 시뮬레이터')" class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group">
+                    <div class="h-48 bg-slate-900 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-route text-5xl text-emerald-400 group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full font-semibold">기술</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1 group-hover:text-indigo-600">A* & 다익스트라 경로 탐색</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mt-2">격자 위에서 휴리스틱 함수를 활용한 최단 경로 알고리즘 탐색 효율 비교 시뮬레이션</p>
+                    </div>
+                </article>
+
+                <!-- Project 4: 논리게이트 -->
+                <article data-category="tech" onclick="openProject('https://hwiseonge.github.io/logic-gate/', '논리게이트 시뮬레이터')" class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group">
+                    <div class="h-48 bg-indigo-950 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-microchip text-5xl text-indigo-400 group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full font-semibold">기술</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1 group-hover:text-indigo-600">논리게이트(Logic Gate) 회로</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mt-2">AND, OR, NOT 등 디지털 회로의 기본 논리 연산 과정을 직접 조작하며 확인하는 시뮬레이터</p>
+                    </div>
+                </article>
+
+                <!-- Project 5: 노이즈 캔슬링 -->
+                <article data-category="science" onclick="openProject('https://hwiseonge.github.io/Physical-Noise-Cancellation-Simulation/', '물리 파동 및 노이즈 캔슬링 시뮬레이터')" class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group">
+                    <div class="h-48 bg-slate-900 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-wave-square text-5xl text-sky-400 group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-cyan-100 text-cyan-700 px-2.5 py-1 rounded-full font-semibold">과학</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1 group-hover:text-indigo-600">노이즈 캔슬링 파동 시뮬레이션</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mt-2">고주파와 저주파 음파의 상쇄·보강 간섭 현상을 시각화한 파동 페어링 시뮬레이터</p>
+                    </div>
+                </article>
+
+                <!-- Project 6: 주식시뮬레이션 -->
+                <article data-category="etc" onclick="openProject('https://hwiseonge.github.io/jusic_simulation_normal/', '경제 및 주식 시뮬레이터')" class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer group">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-5xl text-rose-400 group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full font-semibold">그 외</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2 mb-1 group-hover:text-indigo-600">주식 가격 변동 시뮬레이션</h3>
+                        <p class="text-sm text-slate-600 line-clamp-2 mt-2">시장 데이터와 경제 지표에 따른 가격 반응성을 분석하는 인터랙티브 경제 모델링 툴</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+        <!-- EMBED VIEW (Loaded when a project card is clicked) -->
+        <div id="embedView" class="hidden flex flex-col h-[75vh] bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-slate-900 text-white px-6 py-3 flex justify-between items-center shadow-md">
+                <div class="flex items-center gap-3">
+                    <button onclick="goHome()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1.5 border border-slate-700">
+                        <i class="fa-solid fa-house"></i> 홈으로 돌아가기
+                    </button>
+                    <span id="embedTitle" class="text-sm font-bold text-cyan-300 truncate max-w-md">실험 화면</span>
+                </div>
+                <a id="externalLink" href="#" target="_blank" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                    새 창으로 열기 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="flex-grow w-full bg-slate-50 relative">
+                <iframe id="projectIframe" src="" class="w-full h-full border-0"></iframe>
+            </div>
+        </div>
+
+        <!-- INTRO VIEW (Loaded when '소담 실험실 소개' is clicked) -->
+        <div id="introView" class="hidden bg-white border border-slate-200 rounded-xl shadow-lg p-8 max-w-4xl mx-auto space-y-6">
+            <div class="flex justify-between items-center border-b pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-amber-400 rounded-full flex items-center justify-center text-slate-900 text-2xl font-bold">
+                        <i class="fa-solid fa-flask-vial"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">소담 실험실 (SODAM LAB)</h2>
+                        <p class="text-sm text-slate-500">Science simulation, MBL, Coding</p>
+                    </div>
+                </div>
+                <button onclick="goHome()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition">
+                    <i class="fa-solid fa-xmark mr-1"></i> 닫기
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-slate-700 leading-relaxed">
+                <h3 class="text-lg font-bold text-indigo-600">💡 실험실 소개</h3>
+                <p>
+                    소담 실험실은 고등학교 3년 동안 직접 개발한 과학·공학·정보기술 분야의 웹 프로젝트와 시뮬레이션을 통합한 디지털 아카이브입니다. 복잡한 과학 원리와 컴퓨터 기술을 누구나 쉽게 이해하고 체험할 수 있도록 인터랙티브 웹 콘텐츠로 구현했으며, 각 프로젝트의 탐구 과정과 결과를 함께 기록했습니다. 앞으로도 새로운 연구와 기술을 지속적으로 추가하며 확장해 나갈 예정입니다.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-atom text-cyan-600 mr-2"></i>과학 시뮬레이션</h4>
+                        <p class="text-xs text-slate-600">외계행성 탐사, 파동 및 노이즈 캔슬링 등 눈에 보이지 않는 물리·천문 현상을 시각화합니다.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-microchip text-indigo-600 mr-2"></i>기술 및 알고리즘</h4>
+                        <p class="text-xs text-slate-600">A* 경로 탐색과 논리 회로 등 컴퓨팅 사고력을 기르는 프로그램들을 직접 다룹니다.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-1"><i class="fa-solid fa-chart-line text-rose-600 mr-2"></i>경제 및 데이터</h4>
+                        <p class="text-xs text-slate-600">실시간 뉴스 피드와 경제 시뮬레이션을 통해 데이터를 분석하고 활용하는 방법을 공유합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t flex justify-center">
+                <button onclick="goHome()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow transition">
+                    메인 실험 목록으로 돌아가기
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-12">
+        <p>&copy; 2026 소담 실험실 (SODAM LAB). All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Control Logic -->
+    <script>
+        function openProject(url, title) {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('introView').classList.add('hidden');
+            document.getElementById('embedView').classList.remove('hidden');
+            document.getElementById('projectIframe').src = url;
+            document.getElementById('embedTitle').innerText = title;
+            document.getElementById('externalLink').href = url;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openIntro() {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('embedView').classList.add('hidden');
+            document.getElementById('introView').classList.remove('hidden');
+            document.getElementById('projectIframe').src = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            document.getElementById('embedView').classList.add('hidden');
+            document.getElementById('introView').classList.add('hidden');
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('projectIframe').src = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('#projectGrid article');
+            
+            ['all', 'science', 'tech', 'etc'].forEach(cat => {
+                const btn = document.getElementById(`cat-${cat}`);
+                if (cat === category) {
+                    btn.className = "text-indigo-600 font-bold hover:text-indigo-800 transition";
+                } else {
+                    btn.className = "hover:text-indigo-600 transition font-normal";
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
